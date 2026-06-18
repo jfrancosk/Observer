@@ -1,0 +1,29 @@
+classDiagram
+
+class Observer {
+<<interface>>
++notify(videoTitle: string) void
+}
+
+class Subscriber {
+-name: string
++notify(videoTitle: string) void
+}
+
+class YouTubeChannel {
+-subscribers: Observer[]
+-name: string
++subscribe(observer: Observer) void
++unsubscribe(observer: Observer) void
++uploadVideo(videoTitle: string) void
+}
+
+class Client {
++main() void
+}
+
+Observer <|.. Subscriber
+YouTubeChannel "1" o-- "*" Observer : subscribers
+Client --> YouTubeChannel : crea
+Client --> Subscriber : crea
+YouTubeChannel --> Observer : notify()
