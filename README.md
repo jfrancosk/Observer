@@ -3,19 +3,10 @@
 ## Integrantes
 
 * Jose Franco Roca
-* (Agregar integrantes si corresponde)
 
 ---
 
-# 1. Introducción
-
-El patrón Observer es un patrón de diseño de comportamiento que define una dependencia de uno a muchos entre objetos. Cuando el estado de un objeto cambia, todos los objetos que dependen de él son notificados automáticamente.
-
-Este patrón permite reducir el acoplamiento entre los componentes de un sistema, ya que el objeto principal no necesita conocer detalles específicos de los objetos que reciben las notificaciones.
-
----
-
-# 2. Problema a Resolver
+# 1. Problema a Resolver
 
 Supongamos que existe un canal de YouTube que publica nuevos videos.
 
@@ -26,8 +17,8 @@ Sin el patrón Observer, el canal tendría que conocer individualmente a cada su
 El patrón Observer permite que los suscriptores se registren en el canal y reciban automáticamente las notificaciones cuando se publique nuevo contenido.
 
 ---
-# 3. Codigos Fuentes
-1 Observer.ts
+# 2. Codigos Fuentes
+ Observer.ts
 //==================================================
 // INTERFAZ OBSERVER
 // Define el contrato que todos los observadores
@@ -41,8 +32,7 @@ export interface Observer {
     notify(videoTitle: string): void;
     
 }
-
-2 Subscriber.ts
+ Subscriber.ts
 import { Observer } from "./Observer";
 
 //==================================================
@@ -67,8 +57,7 @@ export class Subscriber implements Observer {
         );
     }
 }
-
-3 YouTubeChannel.ts
+YouTubeChannel.ts
 import { Observer } from "./Observer";
 
 //==================================================
@@ -136,8 +125,7 @@ export class YouTubeChannel {
     }
 }
 
-
-4 index.ts
+ index.ts
 
 import { Subscriber } from "./Subscriber";
 import { YouTubeChannel } from "./YouTubeChannel";
